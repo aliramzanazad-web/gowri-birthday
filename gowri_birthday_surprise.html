@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gowri 💗</title>
+<style>
+:root{--pink:#ff6fae;--deep:#d63384;--pale:#fff0f6;--ink:#783653}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#fff 0,#ffe5f0 48%,#ffc9df 100%);min-height:100vh;overflow-x:hidden}
+main{width:min(920px,92%);margin:0 auto;padding:34px 0 60px;text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(2.2rem,8vw,4.7rem);margin:8px 0;color:#c22570;text-shadow:0 3px 0 #fff}
+.subtitle{font-size:1.1rem;line-height:1.6;margin:0 auto 24px;max-width:620px}
+.panel{background:#ffffffd9;border:1px solid #fff;border-radius:26px;padding:24px;margin:18px auto;box-shadow:0 14px 40px #b83c7130;backdrop-filter:blur(8px)}
+button,.upload-label{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(135deg,#ff8fbd,#e83e8c);color:white;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 6px 16px #d6338450;display:inline-block;margin:7px;transition:transform .2s}
+button:hover,.upload-label:hover{transform:translateY(-2px)}
+button.secondary{background:#fff;color:#c22570;border:1px solid #ffb4d2;box-shadow:none}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float-heart{position:absolute;bottom:-50px;animation:rise linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+#cake{font-size:clamp(5rem,18vw,8rem);margin:8px;filter:drop-shadow(0 8px 8px #d6338425)}
+.candle{font-size:2rem;display:inline-block;animation:flicker .8s infinite alternate}
+@keyframes flicker{from{transform:scale(1);opacity:1}to{transform:scale(.88);opacity:.7}}
+#envelope{font-size:6rem;cursor:pointer;display:inline-block;transition:transform .3s}
+#envelope.open{transform:rotate(-8deg) scale(1.12)}
+#letter{display:none;text-align:left;white-space:pre-line;line-height:1.8;background:#fff8fb;border:1px dashed #f18ab7;border-radius:18px;padding:22px;margin-top:18px;font-size:1.05rem}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:16px}
+#gallery img{width:100%;height:190px;object-fit:cover;border-radius:16px;border:4px solid white;box-shadow:0 5px 16px #9d315333}
+input[type=file]{display:none}
+.hint{font: .9rem Arial,sans-serif;color:#9c5876}
+footer{margin-top:30px;font-size:.9rem;color:#a34c75}
+.sparkle{font-size:1.4rem}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<main>
+  <div class="sparkle">✧･ﾟ: *✧･ﾟ:* 💗 *:･ﾟ✧*:･ﾟ✧</div>
+  <p class="subtitle">A little surprise made just for you…</p>
+  <h1>Happy Birthday,<br>Gowri!</h1>
+  <p class="subtitle">jagiyee 🫠🫶💋<br>Today is all about celebrating you. 🌷</p>
+
+  <section class="panel">
+    <h2>💝 Your little surprise</h2>
+    <p>Tap below and let the birthday magic begin.</p>
+    <button id="surpriseBtn">Open Your Surprise 💗</button>
+    <div id="surprise" hidden>
+      <div style="font-size:3rem;margin-top:18px">🎀 💕 🌸 💕 🎀</div>
+      <p>You make ordinary moments feel special.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🎂 Make a birthday wish</h2>
+    <div id="cake">🎂</div>
+    <div class="candle">🕯️ 🕯️ 🕯️</div>
+    <p id="cakeText">Three little candles, one big wish. Tap to blow them out!</p>
+    <button id="blowBtn">Blow the candles ✨</button>
+  </section>
+
+  <section class="panel">
+    <h2>💌 A letter for you</h2>
+    <p>There is something waiting inside this envelope.</p>
+    <div id="envelope" role="button" tabindex="0" aria-label="Open birthday letter">💌</div>
+    <div id="letter">Dear Gowri,
+
+Happy Birthday! ❤️
+
+I hope your day is filled with happiness, laughter, lovely surprises and all the little things that make you smile.
+
+Thank you for being someone who makes life feel a little more special. I wish you a beautiful year ahead, full of new memories, confidence and dreams coming true.
+
+Keep being your wonderful self. You deserve so much happiness.
+
+With lots of care,
+Azad 💗</div>
+    <p class="hint">Tap the envelope to open your message.</p>
+  </section>
+
+  <section class="panel">
+    <h2>📸 Our little photo corner</h2>
+    <p>Add your favourite photos here before sharing the surprise.</p>
+    <label class="upload-label" for="photos">Choose photos 💗</label>
+    <input id="photos" type="file" accept="image/*" multiple>
+    <div id="gallery"></div>
+    <p class="hint">Photos you choose are shown on this device only. To include them for Gowri, add them to the website folder before publishing.</p>
+  </section>
+
+  <footer>Made with lots of pink hearts, just for Gowri. 💗<br>— Azad</footer>
+</main>
+<script>
+const hearts = document.getElementById('hearts');
+function addHeart(){
+  const h=document.createElement('span'); h.className='float-heart';
+  h.textContent=['💗','💕','💖','♡','🌸'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(16+Math.random()*25)+'px';
+  h.style.animationDuration=(6+Math.random()*6)+'s';
+  hearts.appendChild(h); setTimeout(()=>h.remove(),12500);
+}
+setInterval(addHeart,520);
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+  document.getElementById('surprise').hidden=false;
+  document.getElementById('surpriseBtn').textContent='Surprise opened! 💖';
+});
+let blown=false;
+document.getElementById('blowBtn').addEventListener('click',()=>{
+  blown=!blown;
+  document.querySelector('.candle').textContent=blown?'✨ ｡･:*˚:✧｡':'🕯️ 🕯️ 🕯️';
+  document.getElementById('cakeText').textContent=blown?'Wish made! May your year be as lovely as you. 💗':'Three little candles, one big wish. Tap to blow them out!';
+  document.getElementById('blowBtn').textContent=blown?'Light them again 🕯️':'Blow the candles ✨';
+});
+function openLetter(){
+  const e=document.getElementById('envelope'); e.classList.toggle('open');
+  const l=document.getElementById('letter'); l.style.display=l.style.display==='block'?'none':'block';
+  e.textContent=l.style.display==='block'?'💝':'💌';
+}
+document.getElementById('envelope').addEventListener('click',openLetter);
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+document.getElementById('photos').addEventListener('change',e=>{
+  const gallery=document.getElementById('gallery'); gallery.innerHTML='';
+  [...e.target.files].forEach(file=>{
+    if(!file.type.startsWith('image/')) return;
+    const img=document.createElement('img'); img.alt='Birthday memory';
+    const url=URL.createObjectURL(file); img.src=url;
+    img.onload=()=>URL.revokeObjectURL(url);
+    gallery.appendChild(img);
+  });
+});
+</script>
+</body>
+</html>
